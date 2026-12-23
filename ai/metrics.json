@@ -1,0 +1,62 @@
+{
+  "dataset": {
+    "name": "synthetic-authorized-demo",
+    "frames": 60,
+    "source": "generated with OpenCV/Pillow; no real vehicle data",
+    "manifest": "ai/dataset/manifest.csv"
+  },
+  "ocr_exact_match": 0.95,
+  "end_to_end_exact_match": 0.9167,
+  "character_accuracy": 0.9855,
+  "plate_localisation_iou": 0.8882,
+  "latency_ms_mean": 344.6,
+  "latency_ms_p95": 516.0,
+  "matching": {
+    "altered_plates": 15,
+    "exact_hash_false_positives": 0,
+    "matching_false_positive_rate": 0.0,
+    "policy": "one-character differences are capped at 0.64 confidence and require human review"
+  },
+  "configuration": {
+    "ocr_engine": "template-fallback (install PaddleOCR for production)",
+    "localisation": "opencv-contour",
+    "note": "Ground-truth-crop OCR measures the OCR stage; end-to-end includes localisation."
+  },
+  "sample_misses": [
+    {
+      "image": "frame_0009.jpg",
+      "truth": "K 5520 YZA",
+      "guided": "K 5520 YZA",
+      "automatic": "K 5520 YA",
+      "status": "PROCESSED"
+    },
+    {
+      "image": "frame_0029.jpg",
+      "truth": "N 162 ZZ",
+      "guided": "N 162",
+      "automatic": "N 162",
+      "status": "PROCESSED"
+    },
+    {
+      "image": "frame_0033.jpg",
+      "truth": "K 5520 YZA",
+      "guided": "K 5520 YZA",
+      "automatic": "K 5520 YA",
+      "status": "PROCESSED"
+    },
+    {
+      "image": "frame_0040.jpg",
+      "truth": "L 8073 WVA",
+      "guided": "L 8073 A",
+      "automatic": "L 8073 A",
+      "status": "PROCESSED"
+    },
+    {
+      "image": "frame_0057.jpg",
+      "truth": "K 5520 YZA",
+      "guided": "K 5520 YZA",
+      "automatic": "K 5520 YA",
+      "status": "PROCESSED"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+================================================================================
+                    CARA MENJALANKAN: VEHICLEGUARD AI
+================================================================================
+
+Sistem Pendukung Verifikasi Kendaraan Hilang dengan Computer Vision & ALPR.
+
+Persyaratan:
+- Python 3.11+
+- Node.js 20+
+- Browser modern
+
+Langkah-langkah:
+
+TERMINAL 1 (Backend - FastAPI):
+1. Buka Terminal di folder vehicleguard:
+   cd "C:\Kuliah Sisfor\Github Project\vehicleguard"
+   python -m pip install -r requirements.txt
+   cd backend
+2. Buat data demo sintetis awal:
+   python seed.py
+3. Jalankan server FastAPI:
+   uvicorn app.main:app --reload --port 8000
+   (API Swagger Docs tersedia di: http://localhost:8000/api/docs)
+
+TERMINAL 2 (Frontend - React/Vite):
+1. Buka Terminal baru di folder frontend:
+   cd "C:\Kuliah Sisfor\Github Project\vehicleguard\frontend"
+2. Install paket:
+   npm install
+3. Jalankan server dev frontend:
+   npm run dev
+4. Buka browser di http://localhost:5173
+
+Untuk menghentikan: Tekan Ctrl + C pada masing-masing terminal.

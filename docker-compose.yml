@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: vehicleguard
+      POSTGRES_USER: vehicleguard
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vehicleguard-demo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schemas/postgres.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vehicleguard -d vehicleguard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://vehicleguard:${POSTGRES_PASSWORD:-vehicleguard-demo}@db:5432/vehicleguard
+      VG_JWT_SECRET: ${VG_JWT_SECRET:-dev-only-change-me}
+      VG_PLATE_SECRET: ${VG_PLATE_SECRET:-dev-only-change-me-too}
+      VG_DATA_DIR: /data
+      VG_DEMO_MODE: "true"
+      VG_AUTO_CREATE_SCHEMA: "true"
+      VG_CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+    volumes:
+      - evidence:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    command: sh -c "python seed.py && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  evidence:
